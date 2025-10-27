@@ -1,0 +1,28 @@
+name: Fast Lane
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ feature/** ]
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+      - name: Lint & Spotless
+        run: ./gradlew spotlessCheck lint
+      - name: Unit tests (affected)
+        run: ./gradlew test
+      - name: APK Budget Sentinel (if APK present)
+        run: |
+          if ls app/build/outputs/apk/debug/*.apk 1> /dev/null 2>&1; then \
+            python3 tools/apk_budget_sentinel.py --apk app/build/outputs/apk/debug/app-debug.apk --budget-kb 50000; \
+          else \
+            echo "No APK found, skipping budget check."; fi

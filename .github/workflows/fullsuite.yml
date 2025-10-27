@@ -1,0 +1,22 @@
+name: Full Suite
+on:
+  schedule:
+    - cron: "0 2 * * *"
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+      - name: Full Test Suite
+        run: ./gradlew test connectedCheck
+      - name: Publish Artifacts Index
+        run: |
+          mkdir -p artifacts
+          echo '{"artifacts": []}' > artifacts/artifacts.json

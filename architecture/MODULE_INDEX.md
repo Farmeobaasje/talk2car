@@ -1,10 +1,51 @@
+﻿# Module Index
 
-# MODULE_INDEX — ParkView
-| Module | Verantwoordelijkheid | Kernbestanden | Afhankelijkheden |
-|---|---|---|---|
-| app | Car entrypoint | MainCarAppService.kt | policy, media, ui |
-| ui | Composables | ParkedVideoScreen.kt, AudioFallbackScreen.kt | media, policy |
-| media | Media3 | PlaybackController.kt, Media3SessionManager.kt | policy |
-| policy | UX gating | DrivingStatePolicy.kt, UXRestrictionsManager.kt | Car App Library |
-| qr | Pairing | QRLinkManager.kt, PairingHandler.kt | storage |
-| storage | Opslag | UserPreferences.kt, VideoCacheStore.kt | - |
+Complete listing of modular components.
+
+## Shared Module
+
+### Core Engine (shared/core)
+- AudioInputManager
+- AudioProcessor
+- ASRRepository
+- NLUProcessor
+- LLMRepository
+- SafetyInterventionRules
+- TTSRepository
+- AudioOutputManager
+
+### Domain Layer (shared/domain)
+- ConversationUseCase
+- AudioPipelineUseCase
+- SafetyCheckUseCase
+- ContextAwarenessUseCase
+
+### Data Layer (shared/data)
+- GoogleSpeechClient
+- OpenAIClient
+- GoogleTTSClient
+- LocalStorageRepository
+
+### Common (shared/common)
+- AudioBuffer
+- Result wrapper
+- Logger
+- Constants
+
+## Automotive Module
+
+### UI Layer (automotive/ui)
+- MainActivity
+- VoiceFragment
+- SettingsFragment
+- HistoryFragment
+
+### ViewModel (automotive/viewmodel)
+- VoiceViewModel
+- SettingsViewModel
+
+## Mobile Module
+
+### UI Layer (mobile/ui)
+- MainActivity
+- Similar fragments

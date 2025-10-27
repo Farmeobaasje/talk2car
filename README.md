@@ -12,30 +12,28 @@
 ## 🧭 Quick Navigation
 
 ### 🚀 For Developers
-- **[QUICK_START_DEVELOPER.md](docs/onboarding/QUICK_START_DEVELOPER.md)** — 10-minute setup guide
 - **[DEVELOPMENT_SETUP.md](docs/onboarding/DEVELOPMENT_SETUP.md)** — Detailed environment configuration
-- **[GETTING_STARTED_DEVELOPER.md](docs/onboarding/GETTING_STARTED_DEVELOPER.md)** — Full onboarding with audio pipeline
-- **[IDE_SETUP_SHORTCUTS.md](docs/onboarding/IDE_SETUP_SHORTCUTS.md)** — Voice debugging workflow
+- **[CONTRIBUTING.md](docs/governance/CONTRIBUTING.md)** — Code style, Git workflow, PRs
 
 ### 🏗️ Architecture & Design
 - **[ARCHITECTURE_OVERVIEW.md](architecture/ARCHITECTURE_OVERVIEW.md)** — High-level system design
 - **[TECHNICAL_ARCHITECTURE_FULL.md](architecture/TECHNICAL_ARCHITECTURE_FULL.md)** — Detailed component diagrams
 - **[MODULE_INDEX.md](architecture/MODULE_INDEX.md)** — All modular components
-- **[DESIGN_PATTERNS.md](architecture/DESIGN_PATTERNS.md)** — MVI, Repository, Use Cases patterns
 
 ### 🎙️ Voice & AI
 - **[VOICE_UI_GUIDELINES.md](docs/voice-ai/VOICE_UI_GUIDELINES.md)** — Persona, tone, pacing
 - **[PROMPT_DESIGN_STRATEGY.md](docs/voice-ai/PROMPT_DESIGN_STRATEGY.md)** — LLM prompt engineering
-- **[CONVERSATION_STATE_MACHINE.md](docs/voice-ai/CONVERSATION_STATE_MACHINE.md)** — State flows and recovery
 
 ### 🔒 Safety & Compliance
-- **[AUTOMOTIVE_COMPLIANCE_GUIDE.md](docs/safety/AUTOMOTIVE_COMPLIANCE_GUIDE.md)** — AOSP/Safety standards
 - **[DRIVING_MODE_LOGIC.md](docs/safety/DRIVING_MODE_LOGIC.md)** — Voice-only vs. parked-mode rules
 - **[SECURITY_PRIVACY.md](docs/safety/SECURITY_PRIVACY.md)** — Audio privacy, GDPR compliance
+- **[DPIA.md](docs/safety/DPIA.md)** — Data Protection Impact Assessment
+- **[SAFETY_INTERVENTION_RULES.md](docs/safety/SAFETY_INTERVENTION_RULES.md)** — Safety constraints
 
 ### 🧪 Testing & Operations
 - **[TESTING_STRATEGY.md](docs/testing/TESTING_STRATEGY.md)** — Unit, integration, UX evaluation
 - **[MONITORING_SETUP.md](docs/operations/MONITORING_SETUP.md)** — Telemetry & crash analytics
+- **[RUNBOOK_AUDIO_ISSUES.md](docs/operations/RUNBOOK_AUDIO_ISSUES.md)** — Audio troubleshooting
 
 ---
 
@@ -95,10 +93,10 @@ adb shell am start -n com.talk2car.automotive/com.talk2car.automotive.ui.MainAct
 
 ## 🚀 Getting Started
 
-1. **[Read QUICK_START_DEVELOPER.md](docs/onboarding/QUICK_START_DEVELOPER.md)** (10 minutes)
-2. **[Set up environment](docs/onboarding/DEVELOPMENT_SETUP.md)** (API keys, emulator)
-3. **[Understand architecture](architecture/ARCHITECTURE_OVERVIEW.md)** (how it works)
-4. **[Build & test](docs/testing/TESTING_STRATEGY.md)** (verify setup)
+1. **[Set up environment](docs/onboarding/DEVELOPMENT_SETUP.md)** (API keys, emulator, prerequisites)
+2. **[Understand architecture](architecture/ARCHITECTURE_OVERVIEW.md)** (system design & modules)
+3. **[Read testing strategy](docs/testing/TESTING_STRATEGY.md)** (unit & integration tests)
+4. **[Review safety rules](docs/safety/DRIVING_MODE_LOGIC.md)** (voice-only vs. parked-mode)
 
 ## 🎯 Key Features
 
@@ -151,7 +149,7 @@ adb shell am start -n com.talk2car.automotive/com.talk2car.automotive.ui.MainAct
 
 ## 🤝 Contributing
 
-See **[DEVELOPMENT_SETUP.md](docs/onboarding/DEVELOPMENT_SETUP.md)** for:
+See **[CONTRIBUTING.md](docs/governance/CONTRIBUTING.md)** and **[DEVELOPMENT_SETUP.md](docs/onboarding/DEVELOPMENT_SETUP.md)** for:
 - Code style (Kotlin convention, ktlint)
 - Branch naming (`feature/`, `fix/`, `docs/`)
 - Commit messages (conventional commits)
@@ -219,8 +217,8 @@ Kotlin 1.9+
 
 - **Technical questions**: See [FAQ_TROUBLESHOOTING.md](docs/meta/FAQ_TROUBLESHOOTING.md)
 - **Audio/voice issues**: See [RUNBOOK_AUDIO_ISSUES.md](docs/operations/RUNBOOK_AUDIO_ISSUES.md)
-- **Build/crash issues**: See [RUNBOOK_CRASHES.md](docs/operations/RUNBOOK_CRASHES.md)
-- **Performance**: See [RUNBOOK_LATENCY_SPIKES.md](docs/operations/RUNBOOK_LATENCY_SPIKES.md)
+- **Incident response**: See [INCIDENT_RESPONSE_PLAN.md](docs/operations/INCIDENT_RESPONSE_PLAN.md)
+- **Safety & compliance**: See [SAFETY_INTERVENTION_RULES.md](docs/safety/SAFETY_INTERVENTION_RULES.md)
 
 ---
 
